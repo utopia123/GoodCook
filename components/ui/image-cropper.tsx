@@ -64,7 +64,7 @@ export function ImageCropper({
           onCropComplete={onCropComplete}
         />
       </div>
-      <div className="space-y-4 bg-base p-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
+      <div className="space-y-4 bg-page p-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
         <input
           type="range"
           min={1}

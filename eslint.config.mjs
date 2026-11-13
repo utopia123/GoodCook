@@ -5,7 +5,15 @@ const eslintConfig = [
   ...coreWebVitals,
   ...typescript,
   {
-    ignores: ['.next/**', 'node_modules/**', 'drizzle/**', 'data/**'],
+    ignores: [
+      '.next/**',
+      '.next-bak-*/**',
+      'node_modules/**',
+      'drizzle/**',
+      'data/**',
+      'theme-drafts/**',
+      'logo-drafts/**',
+    ],
   },
 ]
 

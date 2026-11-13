@@ -27,10 +27,9 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2f5f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#121518' },
-  ],
+  // 只输出一条，运行时由 ThemeProvider 改写。
+  // 带 media 的多条在部分浏览器（如安卓 Edge）只认第一条，深色下会一直用浅色值。
+  themeColor: '#f2f5f1',
   // cover：允许页面延伸到刘海与状态栏区域（配合安全区留白）
   viewportFit: 'cover',
   width: 'device-width',
@@ -40,7 +39,7 @@ export const viewport: Viewport = {
 }
 
 /** 首帧前同步应用主题，避免暗色用户看到白色闪烁 */
-const themeInitScript = `(function(){try{var t=localStorage.getItem('goodcook-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var p=localStorage.getItem('goodcook-palette');if(p)document.documentElement.dataset.theme=p;var sk=localStorage.getItem('goodcook-skin');if(sk&&sk!=='classic')document.documentElement.dataset.skin=sk;var na=localStorage.getItem('goodcook-nav-alpha');if(na)document.documentElement.style.setProperty('--mf-nav-alpha',na+'%');var z=localStorage.getItem('goodcook-scale');if(z)document.documentElement.style.zoom={sm:'0.92',md:'',lg:'1.08'}[z]||''}catch(e){}})()`
+const themeInitScript = `(function(){try{var t=localStorage.getItem('goodcook-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content',d?'#121518':'#f2f5f1');var p=localStorage.getItem('goodcook-palette');if(p)document.documentElement.dataset.theme=p;var sk=localStorage.getItem('goodcook-skin');if(sk&&sk!=='classic')document.documentElement.dataset.skin=sk;var na=localStorage.getItem('goodcook-nav-alpha');if(na)document.documentElement.style.setProperty('--mf-nav-alpha',na+'%');var z=localStorage.getItem('goodcook-scale');if(z)document.documentElement.style.zoom={sm:'0.92',md:'',lg:'1.08'}[z]||''}catch(e){}})()`
 
 export default async function RootLayout({
   children,

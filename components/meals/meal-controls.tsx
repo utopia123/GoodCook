@@ -32,16 +32,32 @@ export function MealControls({
   return (
     <div className="space-y-2.5">
       {meal.status !== 'cancelled' && meal.status !== 'done' && (
-        <Button
-          variant={isCook ? 'secondary' : 'primary'}
-          className="w-full"
-          size="lg"
-          loading={pending}
-          onClick={() => run(() => toggleCook(meal.id))}
-        >
-          <ChefHat className="h-5 w-5" />
-          {isCook ? t('controls.uncook') : t('controls.cook')}
-        </Button>
+        isCook ? (
+          <div className="mf-tonal flex items-center justify-between gap-3 px-4 py-3">
+            <span className="flex min-w-0 items-center gap-2 text-[15px] font-semibold text-ink">
+              <ChefHat className="h-5 w-5 shrink-0" />
+              <span className="truncate">{t('controls.youCook')}</span>
+            </span>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => run(() => toggleCook(meal.id))}
+              className="shrink-0 text-sm text-secondary underline underline-offset-2 disabled:opacity-50"
+            >
+              {t('controls.uncook')}
+            </button>
+          </div>
+        ) : (
+          <Button
+            className="w-full"
+            size="lg"
+            loading={pending}
+            onClick={() => run(() => toggleCook(meal.id))}
+          >
+            <ChefHat className="h-5 w-5" />
+            {t('controls.cook')}
+          </Button>
+        )
       )}
 
       {canManage && meal.status === 'ordering' && (

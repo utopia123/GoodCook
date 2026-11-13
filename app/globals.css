@@ -503,9 +503,11 @@ html[data-skin='pixel'] .mf-pressable:active {
   box-shadow: 1px 1px 0 var(--mf-glass-border);
 }
 
-/* Tailwind 颜色工具类映射（bg-base / text-accent 等） */
+/* Tailwind 颜色工具类映射（bg-page / text-accent 等）
+   注意：颜色令牌不能叫 base —— 会和字号工具 text-base 撞名，
+   导致 text-base 被生成为「颜色」而不是 1rem 字号。 */
 @theme inline {
-  --color-base: var(--mf-base);
+  --color-page: var(--mf-base);
   --color-surface: var(--mf-surface);
   --color-trough: var(--mf-trough);
   --color-accent: var(--mf-accent);
