@@ -19,6 +19,7 @@
 ## 目录
 
 - [与原版的主要差异](#-与原版gancook的主要差异)
+- [界面预览](#-界面预览)
 - [部署](#-部署)
   - [Docker Compose（推荐）](#docker-compose推荐)
   - [docker run](#docker-run)
@@ -51,6 +52,22 @@
 - 🍽️ **点菜页智能推荐** —— 搜索菜品（带清空按钮）；「常点 / 久未吃」以缩略图横向卡片呈现，点开即可看图并直接加入这一顿
 - 💾 **每日自动备份** —— 数据库 + 图片 + 密钥打包，按设定时间自动执行、滚动保留
 - 🚫 移除贡献墙（热力图）模块
+
+## 📸 界面预览
+
+手机 390×844 实际渲染，默认青菜绿配色。
+
+| 首页 | 首页（深色） | 饭局 |
+|---|---|---|
+| <img src="doc/screenshots/home.webp" width="230" /> | <img src="doc/screenshots/home-dark.webp" width="230" /> | <img src="doc/screenshots/meals.webp" width="230" /> |
+
+| 点菜 | 菜品库 | 佐料 |
+|---|---|---|
+| <img src="doc/screenshots/meal.webp" width="230" /> | <img src="doc/screenshots/dishes.webp" width="230" /> | <img src="doc/screenshots/condiments.webp" width="230" /> |
+
+| 菜谱（配菜转盘 + 味型图鉴） | 我的 | 登录 |
+|---|---|---|
+| <img src="doc/screenshots/recipes.webp" width="230" /> | <img src="doc/screenshots/me.webp" width="230" /> | <img src="doc/screenshots/login.webp" width="230" /> |
 
 ## 🚀 部署
 

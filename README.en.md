@@ -49,6 +49,22 @@
 - 💾 **Daily automatic backups** — database + images + secrets, scheduled and rotated
 - 🚫 Removed the contribution-wall module
 
+## 📸 Screenshots
+
+Rendered at 390×844 on a phone, default green palette.
+
+| Home | Home (dark) | Meals |
+|---|---|---|
+| <img src="doc/screenshots/home.webp" width="230" /> | <img src="doc/screenshots/home-dark.webp" width="230" /> | <img src="doc/screenshots/meals.webp" width="230" /> |
+
+| Ordering | Dishes | Pantry |
+|---|---|---|
+| <img src="doc/screenshots/meal.webp" width="230" /> | <img src="doc/screenshots/dishes.webp" width="230" /> | <img src="doc/screenshots/condiments.webp" width="230" /> |
+
+| Recipes (roulette + flavors) | Me | Login |
+|---|---|---|
+| <img src="doc/screenshots/recipes.webp" width="230" /> | <img src="doc/screenshots/me.webp" width="230" /> | <img src="doc/screenshots/login.webp" width="230" /> |
+
 ## 🚀 Deploy
 
 Open `http://<NAS>:3000` — the first registered user becomes admin.
