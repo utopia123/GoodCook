@@ -65,6 +65,16 @@ Rendered at 390×844 on a phone, default green palette.
 |---|---|---|
 | <img src="doc/screenshots/recipes.webp" width="230" /> | <img src="doc/screenshots/me.webp" width="230" /> | <img src="doc/screenshots/login.webp" width="230" /> |
 
+| Flavor detail | Roulette result | Theme panel |
+|---|---|---|
+| <img src="doc/screenshots/flavor-detail.webp" width="230" /> | <img src="doc/screenshots/roulette.webp" width="230" /> | <img src="doc/screenshots/theme-panel.webp" width="230" /> |
+
+Desktop (sidebar + full-width grids):
+
+| Home | Dishes |
+|---|---|
+| <img src="doc/screenshots/desktop-home.webp" width="400" /> | <img src="doc/screenshots/desktop-dishes.webp" width="400" /> |
+
 ## 🚀 Deploy
 
 Open `http://<NAS>:3000` — the first registered user becomes admin.

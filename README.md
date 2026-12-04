@@ -69,6 +69,16 @@
 |---|---|---|
 | <img src="doc/screenshots/recipes.webp" width="230" /> | <img src="doc/screenshots/me.webp" width="230" /> | <img src="doc/screenshots/login.webp" width="230" /> |
 
+| 味型详情 | 转盘摇一桌 | 主题面板 |
+|---|---|---|
+| <img src="doc/screenshots/flavor-detail.webp" width="230" /> | <img src="doc/screenshots/roulette.webp" width="230" /> | <img src="doc/screenshots/theme-panel.webp" width="230" /> |
+
+桌面端（左侧导航 + 双列铺满）：
+
+| 首页 | 菜品库 |
+|---|---|
+| <img src="doc/screenshots/desktop-home.webp" width="400" /> | <img src="doc/screenshots/desktop-dishes.webp" width="400" /> |
+
 ## 🚀 部署
 
 打开 `http://<NAS地址>:3000`，第一个注册的人即成为管理员。
