@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { RecipeForm } from '@/components/recipes/recipe-form'
 import { DishRoulette } from '@/components/recipes/dish-roulette'
+import { FlavorLibrary } from '@/components/recipes/flavor-library'
 
 export const dynamic = 'force-dynamic'
 
@@ -62,6 +63,7 @@ export default async function RecipesPage() {
       />
 
       <DishRoulette dishes={candidates} />
+      <FlavorLibrary />
 
       {all.length === 0 ? (
         <EmptyState

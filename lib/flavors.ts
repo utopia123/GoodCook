@@ -1,12 +1,28 @@
 /**
  * 川菜 24 味型对照表
  *
- * 来源：周南提供的《味型对照表》图片（2026-12-04），三类 24 种。
+ * 川菜部分来源：周南提供的《味型对照表》图片（2026-12-04），三类 24 种。
+ * 鲁菜部分：按鲁菜通行分类（以咸鲜为主，善用葱香、酱香、糟香、醋香）整理，
+ *            属草稿，待核对后定稿。
  * 字段按原表四列组织：味型 / 口味特点 / 主要调味品 / 代表菜肴。
  * 文案照原文录入，未做改写；调味品与菜肴保持「、」分隔的原始表述。
  */
 
-export type FlavorGroupId = 'mala' | 'spicy' | 'fresh'
+export type CuisineId = 'sichuan' | 'shandong'
+
+export type Cuisine = {
+  id: CuisineId
+  name: string
+  /** 草稿标记：UI 上会显示「待核对」 */
+  draft?: boolean
+}
+
+export const CUISINES: Cuisine[] = [
+  { id: 'sichuan', name: '川菜' },
+  { id: 'shandong', name: '鲁菜', draft: true },
+]
+
+export type FlavorGroupId = 'mala' | 'spicy' | 'fresh' | 'xianxian' | 'xiangxin' | 'tiansuan'
 
 export type FlavorGroup = {
   id: FlavorGroupId
@@ -34,6 +50,17 @@ export const FLAVOR_GROUPS: FlavorGroup[] = [
   { id: 'spicy', name: '辛香类味型', from: 11, to: 18 },
   { id: 'fresh', name: '咸鲜酸甜类味型', from: 19, to: 24 },
 ]
+
+export const SHANDONG_GROUPS: FlavorGroup[] = [
+  { id: 'xianxian', name: '咸鲜类味型', from: 1, to: 5 },
+  { id: 'xiangxin', name: '香糟与香辛类味型', from: 6, to: 9 },
+  { id: 'tiansuan', name: '酸甜与甜香类味型', from: 10, to: 13 },
+]
+
+/** 按菜系取分组 */
+export function groupsOf(cuisine: CuisineId): FlavorGroup[] {
+  return cuisine === 'shandong' ? SHANDONG_GROUPS : FLAVOR_GROUPS
+}
 
 export const FLAVORS: Flavor[] = [
   {
@@ -230,19 +257,142 @@ export const FLAVORS: Flavor[] = [
   },
 ]
 
+/**
+ * 鲁菜 13 味型（草稿）
+ * 鲁菜的调味骨架是「咸鲜」，往上叠加葱香、酱香、糟香、醋香与甜味，
+ * 不像川菜有通行的 24 味型体系，因此按烹饪教材的常用分类整理。
+ */
+export const SHANDONG_FLAVORS: Flavor[] = [
+  {
+    id: 1,
+    name: '咸鲜味',
+    group: 'xianxian',
+    taste: '咸鲜适口、本味突出，重汤重火候',
+    seasonings: '盐、清汤或奶汤、葱姜、料酒',
+    dishes: '清汤燕菜、油爆双脆',
+  },
+  {
+    id: 2,
+    name: '清汤味',
+    group: 'xianxian',
+    taste: '汤清味醇、鲜而不薄',
+    seasonings: '清汤（鸡、鸭、肘子吊制）、盐、料酒',
+    dishes: '清汤燕菜、清汤银耳',
+  },
+  {
+    id: 3,
+    name: '奶汤味',
+    group: 'xianxian',
+    taste: '汤白味厚、浓郁鲜香',
+    seasonings: '奶汤（大火冲白）、葱姜、料酒、盐',
+    dishes: '奶汤蒲菜、奶汤鲫鱼',
+  },
+  {
+    id: 4,
+    name: '葱香味',
+    group: 'xianxian',
+    taste: '葱香浓郁、咸鲜回甜',
+    seasonings: '大葱葱白、酱油、白糖、料酒、高汤',
+    dishes: '葱烧海参、葱烧蹄筋',
+  },
+  {
+    id: 5,
+    name: '酱香味',
+    group: 'xianxian',
+    taste: '酱香浓厚、咸鲜微甜',
+    seasonings: '甜面酱、黄豆酱、酱油、白糖',
+    dishes: '酱爆鸡丁、酱汁鱼',
+  },
+  {
+    id: 6,
+    name: '糟香味',
+    group: 'xiangxin',
+    taste: '糟香醇厚、咸鲜回甜',
+    seasonings: '香糟、糟卤、盐、白糖',
+    dishes: '糟熘鱼片、糟蒸鸭肝',
+  },
+  {
+    id: 7,
+    name: '五香味',
+    group: 'xiangxin',
+    taste: '五香浓郁、咸鲜醇厚',
+    seasonings: '花椒、八角、桂皮、小茴香、丁香、盐',
+    dishes: '德州扒鸡、五香熏鱼',
+  },
+  {
+    id: 8,
+    name: '椒盐味',
+    group: 'xiangxin',
+    taste: '咸鲜香麻、外干香',
+    seasonings: '花椒盐（花椒粉 + 盐）',
+    dishes: '软炸里脊、椒盐虾段',
+  },
+  {
+    id: 9,
+    name: '烟熏味',
+    group: 'xiangxin',
+    taste: '烟香浓郁、咸鲜耐嚼',
+    seasonings: '茶叶、白糖、柏枝、香料',
+    dishes: '熏鸡、熏鱼',
+  },
+  {
+    id: 10,
+    name: '糖醋味',
+    group: 'tiansuan',
+    taste: '甜酸适口、外脆里嫩',
+    seasonings: '白糖、醋、酱油、淀粉',
+    dishes: '糖醋鲤鱼、糖醋里脊',
+  },
+  {
+    id: 11,
+    name: '醋椒味',
+    group: 'tiansuan',
+    taste: '酸辣清香、胡椒突出',
+    seasonings: '醋、白胡椒粉、葱姜、香菜、香油',
+    dishes: '醋椒鱼、醋椒丸子',
+  },
+  {
+    id: 12,
+    name: '甜香味',
+    group: 'tiansuan',
+    taste: '甜香浓郁、外酥内软',
+    seasonings: '白糖、蜂蜜、桂花酱',
+    dishes: '拔丝地瓜、蜜汁山药',
+  },
+  {
+    id: 13,
+    name: '咸甜味',
+    group: 'tiansuan',
+    taste: '咸甜并重、酸甜香辣复合',
+    seasonings: '白糖、醋、酱油、砂仁粉、胡椒粉',
+    dishes: '九转大肠',
+  },
+]
+
+/** 取某个菜系的全部味型 */
+export function flavorsOf(cuisine: CuisineId): Flavor[] {
+  return cuisine === 'shandong' ? SHANDONG_FLAVORS : FLAVORS
+}
+
 /** 按类别分组，供页面直接渲染 */
-export function flavorsByGroup(): { group: FlavorGroup; items: Flavor[] }[] {
-  return FLAVOR_GROUPS.map((group) => ({
+export function flavorsByGroup(
+  cuisine: CuisineId = 'sichuan',
+): { group: FlavorGroup; items: Flavor[] }[] {
+  return groupsOf(cuisine).map((group) => ({
     group,
-    items: FLAVORS.filter((f) => f.group === group.id),
+    items: flavorsOf(cuisine).filter((f) => f.group === group.id),
   }))
 }
 
 /** 关键词搜索：匹配味型名、口味特点、调味品、代表菜 */
-export function searchFlavors(keyword: string): Flavor[] {
+export function searchFlavors(
+  keyword: string,
+  cuisine: CuisineId = 'sichuan',
+): Flavor[] {
+  const pool = flavorsOf(cuisine)
   const q = keyword.trim().toLowerCase()
-  if (!q) return FLAVORS
-  return FLAVORS.filter((f) =>
+  if (!q) return pool
+  return pool.filter((f) =>
     [f.name, f.taste, f.seasonings, f.dishes].some((v) =>
       v.toLowerCase().includes(q),
     ),
