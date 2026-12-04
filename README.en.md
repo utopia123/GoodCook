@@ -44,6 +44,8 @@
 - 🔍 **Two-way ordering filter** — categories stay inline above the grid, tags live in a Filter sheet; both stack
 - 🧂 **Pantry** — aromatics / spices / seasonings sections with effect, best pairings and what to avoid (51 common items preloaded)
 - 📖 **Recipes** — your own recipes (ingredients + steps + time + difficulty), 10 popular dishes preloaded
+- 🍲 **Dish roulette** — pick by party size and whether you want soup, with one-tap search on RED / Bilibili
+- 📚 **Flavor library** — 24 Sichuan + 13 Shandong flavor profiles, switchable and searchable
 - 📊 **Dish insights** — most ordered / not had lately (≥14 days) as rows on home, each with its reason, never-ordered count in the footer, rows configurable in Me (3/5/8)
 - 🍽️ **Smarter ordering** — search dishes; "hot" and "not had lately" appear as thumbnail cards you can open and add directly
 - 💾 **Daily automatic backups** — database + images + secrets, scheduled and rotated
